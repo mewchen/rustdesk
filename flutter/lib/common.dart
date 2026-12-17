@@ -388,6 +388,15 @@ class MyTheme {
     appBarTheme: AppBarTheme(
       shadowColor: Colors.transparent,
     ),
+    cardTheme: CardTheme(
+      color: Colors.white,
+      elevation: 0,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12.0),
+        side: const BorderSide(color: MyTheme.cardBorder),
+      ),
+    ),
     dialogTheme: DialogTheme(
       elevation: 12,
       shape: RoundedRectangleBorder(
@@ -425,7 +434,7 @@ class MyTheme {
         bodyMedium:
             TextStyle(fontSize: 14, color: MyTheme.textMain, height: 1.25),
         labelLarge: TextStyle(fontSize: 16.0, color: MyTheme.accent80)),
-    cardColor: grayBg,
+    cardColor: Colors.white,
     hintColor: Color(0xFFAAAAAA),
     visualDensity: VisualDensity.adaptivePlatformDensity,
     tabBarTheme: const TabBarTheme(

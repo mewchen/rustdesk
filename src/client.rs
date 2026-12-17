@@ -859,7 +859,8 @@ impl Client {
         };
 
         let switch_code = interface.get_switch_code();
-        let legacy_secure = false;
+        // 只对「切换会话」保留老握手；普通带 token 的连接走新的 KeyExchange
+        let legacy_secure = !key.is_empty() && !switch_code.is_empty();
         let carries_offer = webrtc_offerer.as_ref().and_then(|g| g.stream()).is_some();
         // Counted from before the key exchange, so the exchange spends the UDP NAT test's own
         // wait rather than replacing it: the test runs beside both.
@@ -1807,9 +1808,11 @@ impl Client {
                 .await
                 .with_context(|| "Failed to connect to rendezvous server")?;
 
-            if !key.is_empty() && (!token.is_empty() || !switch_code.is_empty()) {
-                secure_tcp(&mut socket, key).await?;
-            }
+            // self-hosted OSS hbbs 1.1.x 不回 KeyExchange，
+            // 这里握手会一直等到超时，直接跳过。
+            // if !key.is_empty() && (!token.is_empty() || !switch_code.is_empty()) {
+            //     secure_tcp(&mut socket, key).await?;
+            // }
 
             ipv4 = socket.local_addr().is_ipv4();
             let mut msg_out = RendezvousMessage::new();

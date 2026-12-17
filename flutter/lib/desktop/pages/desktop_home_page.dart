@@ -129,7 +129,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 280.0 : 200.0,
+        width: isIncomingOnly ? 300.0 : 280.0,
         color: Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
@@ -188,19 +188,20 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildIDBoard(BuildContext context) {
     final model = gFFI.serverModel;
     return Container(
-      margin: const EdgeInsets.only(left: 20, right: 11),
-      height: 57,
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 14),
+      padding: const EdgeInsets.fromLTRB(16, 10, 6, 6),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MyTheme.cardBorder),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Container(
-            width: 2,
-            decoration: const BoxDecoration(color: MyTheme.accent),
-          ).marginOnly(top: 5),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(left: 7),
+              padding: const EdgeInsets.only(left: 2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -213,12 +214,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         Text(
                           translate("ID"),
                           style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.color
-                                  ?.withOpacity(0.5)),
+                              fontSize: 13,
+                              color: MyTheme.textSub),
                         ).marginOnly(top: 5),
                         buildPopupMenu(context)
                       ],
@@ -236,10 +233,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                         readOnly: true,
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          contentPadding: EdgeInsets.only(top: 10, bottom: 10),
+                          contentPadding: EdgeInsets.only(top: 8, bottom: 8),
                         ),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 26,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.2,
+                          color: MyTheme.textMain,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
@@ -291,30 +291,29 @@ class _DesktopHomePageState extends State<DesktopHomePage>
   buildPasswordBoard2(BuildContext context, ServerModel model) {
     RxBool refreshHover = false.obs;
     RxBool editHover = false.obs;
-    final textColor = Theme.of(context).textTheme.titleLarge?.color;
     final showOneTime = model.approveMode != 'click' &&
         model.verificationMethod != kUsePermanentPassword;
     return Container(
-      margin: EdgeInsets.only(left: 20.0, right: 16, top: 13, bottom: 13),
+      margin: EdgeInsets.only(left: 16.0, right: 16, top: 12, bottom: 4),
+      padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: MyTheme.cardBorder),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Container(
-            width: 2,
-            height: 52,
-            decoration: BoxDecoration(color: MyTheme.accent),
-          ),
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(left: 7),
+              padding: const EdgeInsets.only(left: 2),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AutoSizeText(
                     translate("One-time Password"),
-                    style: TextStyle(
-                        fontSize: 14, color: textColor?.withOpacity(0.5)),
+                    style: TextStyle(fontSize: 13, color: MyTheme.textSub),
                     maxLines: 1,
                   ),
                   Row(
@@ -334,9 +333,12 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               contentPadding:
-                                  EdgeInsets.only(top: 14, bottom: 10),
+                                  EdgeInsets.only(top: 10, bottom: 6),
                             ),
-                            style: TextStyle(fontSize: 15),
+                            style: TextStyle(
+                                fontSize: 17,
+                                letterSpacing: 2,
+                                color: MyTheme.textMain),
                           ).workaroundFreezeLinuxMint(),
                         ),
                       ),
@@ -350,13 +352,13 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                                 child: Icon(
                                   Icons.refresh,
                                   color: refreshHover.value
-                                      ? textColor
-                                      : Color(0xFFDDDDDD),
-                                  size: 22,
+                                      ? MyTheme.textMain
+                                      : MyTheme.textSub,
+                                  size: 20,
                                 ))),
                           ),
                           onHover: (value) => refreshHover.value = value,
-                        ).marginOnly(right: 8, top: 4),
+                        ).marginOnly(right: 6, top: 4),
                       if (!bind.isDisableSettings())
                         InkWell(
                           child: Tooltip(
@@ -365,10 +367,10 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                               () => Icon(
                                 Icons.edit,
                                 color: editHover.value
-                                    ? textColor
-                                    : Color(0xFFDDDDDD),
-                                size: 22,
-                              ).marginOnly(right: 8, top: 4),
+                                    ? MyTheme.textMain
+                                    : MyTheme.textSub,
+                                size: 20,
+                              ).marginOnly(right: 4, top: 4),
                             ),
                           ),
                           onTap: () => DesktopSettingPage.switch2page(

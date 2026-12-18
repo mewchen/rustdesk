@@ -49,7 +49,7 @@ class _PeerCardState extends State<_PeerCard>
     with AutomaticKeepAliveClientMixin {
   var _menuPos = RelativeRect.fill;
   final double _cardRadius = 16;
-  final double _tileRadius = 10;
+  final double _tileRadius = 5;
   final double _borderWidth = 2;
 
   @override
@@ -174,7 +174,7 @@ class _PeerCardState extends State<_PeerCard>
         Expanded(
           child: Container(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.background,
               borderRadius: BorderRadius.only(
                 topRight: Radius.circular(_tileRadius),
                 bottomRight: Radius.circular(_tileRadius),
@@ -262,18 +262,12 @@ class _PeerCardState extends State<_PeerCard>
               : '',
       child: Stack(children: [
         Obx(
-          () => Container(
-              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(_tileRadius),
-                border: Border.all(color: MyTheme.cardBorder),
-              ),
-              foregroundDecoration: deco?.value,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(_tileRadius - 1),
-                child: makeChild(stateGlobal.isPortrait.isTrue, peer),
-              )),
+          () => deco == null
+              ? makeChild(stateGlobal.isPortrait.isTrue, peer)
+              : Container(
+                  foregroundDecoration: deco.value,
+                  child: makeChild(stateGlobal.isPortrait.isTrue, peer),
+                ),
         ),
         if (colors.isNotEmpty)
           Obx(() => Positioned(

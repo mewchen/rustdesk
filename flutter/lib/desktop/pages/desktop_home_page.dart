@@ -85,23 +85,6 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           alignment: Alignment.center,
           child: loadPowered(context),
         ),
-      if (!isOutgoingOnly)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 16, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('你的桌面',
-                  style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: MyTheme.textMain)),
-              const SizedBox(height: 3),
-              Text('通过下面的 ID 和密码访问这台设备',
-                  style: TextStyle(fontSize: 11.5, color: MyTheme.textSub)),
-            ],
-          ),
-        ),
       Align(
         alignment: Alignment.center,
         child: loadLogo(),
